@@ -13,8 +13,8 @@ This is a static website hosted on GitHub Pages. No build step or package instal
    - `journey.css`: homepage layout, color theme, and responsive styling.
    - `portfolio-dark.css`: legacy styling kept for reference; current pages use journey.css.
    - `styles.css`: shared base styles.
-   - `lab.js`: prepared interactive answers, typing behavior, and quick navigation.
-   - `journey.js`: fictional sample-data demonstration and email-draft form.
+   - `lab.js`: interactive Q&A responses, typing behavior, and quick navigation.
+   - `journey.js`: interactive sample-data sandbox and email-draft form.
    - `reporting.html`: reporting automation experience summary.
    - `experience.html`: data quality and category analytics case studies.
    - `Smit_Patel_Resume.pdf`: downloadable résumé.
@@ -31,6 +31,6 @@ GitHub Pages publishes the main branch. Keep the `CNAME` file unchanged so the c
 
 ## Interactive sections
 
-The AI Lab uses prepared answers stored in the source; no live AI service is connected. The retail demo uses fictional sample records and computes its results locally. The contact form opens a pre-filled email draft; it does not collect or store messages.
+The Q&A responses are maintained in `lab.js`. The retail sandbox uses sample records in `journey.js` and includes a matching SQL query. The contact form opens a pre-filled email draft; it does not collect or store messages.
 
 When changing JavaScript or CSS, update the version query in the corresponding `script` or `link` tag on the HTML page so visitors receive the updated files instead of cached versions.
