@@ -80,3 +80,12 @@
 .case-navigation .button{font-size:.81rem}
 @media(max-width:1000px){.approach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-header{gap:23px}.case-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:750px){.hero-lede{font-size:1rem}.approach-grid,.case-content,.case-header{grid-template-columns:1fr}.approach-callout{align-items:flex-start;flex-direction:column}.case-main{padding-top:28px}.case-header h1{font-size:clamp(2.4rem,9vw,3.8rem)}.case-header p{font-size:1rem}.case-section{padding-top:35px}.lab-grid .terminal{min-height:400px}}
+
+/* Homepage portrait */
+.portrait-orbit{height:278px;margin:12px 0 18px}
+.portrait-orbit .orbit-inner{width:266px;height:266px}
+.portrait-frame{position:relative;width:clamp(174px,19vw,232px);aspect-ratio:1;padding:3px;border-radius:30px;background:linear-gradient(145deg,#99efdc,#799deb 64%,#375673);box-shadow:0 0 40px #76dfe128,0 18px 38px #0005}
+.profile-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:27px;background:#cfcfca}
+@media(max-width:1040px){.portrait-orbit{height:253px}.portrait-orbit .orbit-inner{width:236px;height:236px}.portrait-frame{width:clamp(174px,22vw,214px)}}
+@media(max-width:750px){.portrait-orbit{height:255px;margin:11px 0 16px}.portrait-frame{width:211px}.portrait-orbit .orbit-inner{width:240px;height:240px}}
+@media(max-width:400px){.portrait-orbit{height:230px}.portrait-frame{width:190px}.portrait-orbit .orbit-inner{width:220px;height:220px}}
