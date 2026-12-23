@@ -1,12 +1,68 @@
 const topics={
-  build:{q:"What projects have you worked on?",a:"My academic work includes BuyMe, a database-backed online auction service at Rutgers using MySQL, Java and JDBC, with functionality such as bid history, filtered search and sales reports. At Georgia Tech, I worked on the Peachtree Savings Club team project, a Python, Flask and MySQL database application with a relational schema, stored procedures, data loading and database tests. My Rutgers projects also include Twitter Data Analysis. At PIM Brands I worked on Competitive Brand Analysis, and my professional reporting work includes KPI automation at Best Nutritional's.",link:["Explore projects","#work"]},
-  experience:{q:"How do you turn data into insight?",a:"For me, analysis starts with understanding the question. At PIM Brands, I prepared weekly and monthly KPI reports in Excel and compared sales and market information in Unify to identify category trends. At Best Nutritional's, I used SQL and Power BI to analyze sales trends and support inventory and marketing decisions. Automating cross-platform KPI reporting reduced manual reporting effort by 40%. I want the people using my reports to know what the numbers mean and what they can do next.",link:["See reporting case study","reporting.html"]},
-  ai:{q:"How do you approach data quality?",a:"In my Meta contract role as a Data Labeling Analyst II, I create, annotate and validate coding, multilingual and web-navigation datasets for LLM quality initiatives. I develop and review labeling guidelines, support approved workflow changes and maintain knowledge resources. Consistent criteria, careful review and useful documentation are important because the quality of the data affects the quality of what comes next.",link:["Explore my data quality experience","experience.html#quality"]},
-  skills:{q:"What is your engineering toolkit?",a:"My toolkit includes SQL for querying relational data, Python and pandas for data manipulation, ETL/ELT concepts, database management and query optimization. I also have knowledge of Informatica and Alteryx. On the analytics side, I work with Power BI and Excel for KPI reporting and have used Unify for market analysis. Across both areas, I value clear documentation and reliable inputs.",link:["View technical toolkit","#toolkit"]},
-  approach:{q:"How would you handle messy data?",a:"First, I would clarify the outcome we need and inspect the source data. Then I would check for missing values, unexpected types, duplicates and inconsistent records. After applying the appropriate transformations, I would validate the results, calculate the metrics and document the assumptions. If a number changes, I want to be able to explain why. You can see these steps in the sample-data sandbox.",link:["Try the data demonstration","#data-demo"]},
-  education:{q:"What's your educational journey?",a:"I started with an Associate's in Computer Science at Middlesex County College in 2021, earned my Bachelor's in Computer Science at Rutgers University in 2024, and am pursuing a Master's in Analytics at Georgia Tech with a computational data analytics focus, expected in 2027. Computer science helps me understand systems and code; analytics gives me a way to use information to answer practical questions.",link:["View education and experience","#journey"]},
-  contact:{q:"What roles are you looking for?",a:"I'm open to opportunities across data engineering, data analytics, business intelligence and related fields. I bring experience automating reports, analyzing business performance and validating AI datasets, together with a computer science and analytics background. I'd be happy to talk about what your team needs. Reach me by email or LinkedIn.",link:["Contact information","#contact"]},
-  fun:{q:"Tell me a data joke.",a:"A SQL query walked into a bar, walked up to two tables, and asked: ‘May I JOIN you?’\n\nOn a more serious note, my goal is to make data reliable enough that the numbers tell the story — without the plot twist of a duplicate row.",link:["Try the interactive data demo","#data-demo"]}
+  "build": {
+    "q": "What projects have you worked on?",
+    "a": "At Rutgers, I worked on BuyMe, an online auction service using Java, JDBC and MySQL, and on Twitter Data Analysis. At Georgia Tech, my Peachtree Savings Club team project uses Python, Flask and MySQL. I also worked on Competitive Brand Analysis during my internship at PIM Brands.",
+    "link": [
+      "View projects",
+      "#work"
+    ]
+  },
+  "experience": {
+    "q": "What experience do you have with analytics?",
+    "a": "At Best Nutritional's, I automated cross-platform KPI reports and reduced manual reporting effort by 40%. I used SQL and Power BI to analyze sales and support inventory and marketing decisions. At PIM Brands, I prepared Excel reports and analyzed competitive sales data in Unify.",
+    "link": [
+      "View reporting case study",
+      "reporting.html"
+    ]
+  },
+  "ai": {
+    "q": "How do you approach data quality?",
+    "a": "In my Meta contract role, I create and review coding, multilingual and web-navigation datasets. I check records against labeling guidelines, develop and review documentation, and implement approved workflow changes.",
+    "link": [
+      "View data quality experience",
+      "experience.html#quality"
+    ]
+  },
+  "skills": {
+    "q": "What tools and technologies do you use?",
+    "a": "I've used SQL, Power BI, Excel and Unify for reporting and business analysis. My technical background also includes Python, pandas, MySQL, relational database design, ETL/ELT, Informatica and Alteryx.",
+    "link": [
+      "View technical skills",
+      "#toolkit"
+    ]
+  },
+  "approach": {
+    "q": "How would you handle messy data?",
+    "a": "I'd first check for missing values, duplicate records, incorrect data types and inconsistent formats. After making the necessary changes, I'd compare the results against the original data and document what changed. Then I'd calculate the metrics needed.",
+    "link": [
+      "Try the data cleaning demo",
+      "#data-demo"
+    ]
+  },
+  "education": {
+    "q": "What is your educational background?",
+    "a": "I earned an associate's degree in Computer Science from Middlesex County College in 2021 and a bachelor's degree in Computer Science from Rutgers University in 2024. I'm currently pursuing a master's in Analytics at Georgia Tech with a focus on Computational Data Analytics, expected in 2027.",
+    "link": [
+      "View education",
+      "#journey"
+    ]
+  },
+  "contact": {
+    "q": "What are your career interests?",
+    "a": "I'm open to opportunities in data engineering, data analytics, business intelligence and related fields, especially work involving SQL, data transformation, reporting automation or data quality. You can reach me by email or LinkedIn.",
+    "link": [
+      "Contact me",
+      "#contact"
+    ]
+  },
+  "fun": {
+    "q": "Tell me a data joke.",
+    "a": "A SQL query walks into a bar, sees two tables and asks: “May I JOIN you?”",
+    "link": [
+      "Try the data cleaning demo",
+      "#data-demo"
+    ]
+  }
 };
 const answer=document.getElementById('lab-answer'),input=document.getElementById('lab-input'),announcement=document.getElementById('lab-announcement');
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,15 +76,15 @@ function chooseTopic(q){
   if(/joke|funny|humou?r|something fun|personality/.test(t))return 'fun';
   if(/messy|duplicate|missing value|clean.*data|data.*clean|how.*handle|how.*approach.*problem/.test(t))return 'approach';
   if(/project|peachtree|twitter|buyme|competitive brand|case study|auction/.test(t))return 'build';
-  if(/contact|email|connect|linkedin|hire|job|roles? are you looking|opportunit/.test(t))return 'contact';
-  if(/education|study|school|university|degree|college|georgia tech|rutgers/.test(t))return 'education';
+  if(/contact|email|connect|linkedin|hire|job|roles? are you looking|career interests?|opportunit/.test(t))return 'contact';
+  if(/education|study|school|university|degree|college|georgia tech|rutgers|academic background/.test(t))return 'education';
   if(/\bai\b|llm|model|quality|validat|labeling|\bqa\b|meta/.test(t))return 'ai';
   if(/sql|python|pandas|etl|elt|engineering|database|pipeline|coding|skill|toolkit|informatica|alteryx|technical/.test(t))return 'skills';
   if(/analytics|analyst|reports?|kpi|excel|power bi|experience|pim|nutritional|career|achievement|business/.test(t))return 'experience';
   return null;
 }
 document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>showAnswer(b.dataset.topic)));
-document.getElementById('lab-form').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';const topic=chooseTopic(q);if(topic){showAnswer(topic,q);return}cancelTyping();selectTopic(null);const msg='Try asking about a project, data engineering, messy data, reporting, AI dataset quality, education, career opportunities or a data joke.';answer.replaceChildren(makeLine('terminal-intro','smit@portfolio:~'),makeLine('terminal-question','$ '+q),makeLine('terminal-response',msg));announcement.textContent=msg});
+document.getElementById('lab-form').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';const topic=chooseTopic(q);if(topic){showAnswer(topic,q);return}cancelTyping();selectTopic(null);const msg='Try one of these topics: projects, SQL, Python, reporting, data quality, education or career interests.';answer.replaceChildren(makeLine('terminal-intro','smit@portfolio:~'),makeLine('terminal-question','$ '+q),makeLine('terminal-response',msg));announcement.textContent=msg});
 document.getElementById('clear-lab').addEventListener('click',()=>{cancelTyping();selectTopic(null);answer.replaceChildren(makeLine('terminal-intro','smit@portfolio:~'),makeLine('terminal-question','$ waiting for your question'),makeLine('terminal-response','Select a question, or type a topic below.'));input.value='';input.focus()});
 const dialog=document.getElementById('command'),cmdInput=document.getElementById('command-input'),cmdLinks=[...document.querySelectorAll('#command-results a')];
 function filterCommand(){let n=0;const term=cmdInput.value.trim().toLowerCase();cmdLinks.forEach(a=>{a.hidden=!a.textContent.toLowerCase().includes(term);if(!a.hidden)n++});document.getElementById('command-empty').hidden=!!n}
