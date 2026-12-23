@@ -84,8 +84,12 @@
 /* Homepage portrait */
 .portrait-orbit{height:278px;margin:12px 0 18px}
 .portrait-orbit .orbit-inner{width:266px;height:266px}
-.portrait-frame{position:relative;width:clamp(174px,19vw,232px);aspect-ratio:1;padding:3px;border-radius:30px;background:linear-gradient(145deg,#99efdc,#799deb 64%,#375673);box-shadow:0 0 40px #76dfe128,0 18px 38px #0005}
-.profile-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:27px;background:#cfcfca}
+.portrait-frame{position:relative;width:clamp(174px,19vw,232px);aspect-ratio:1;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 28%,#244b60 0%,#183346 42%,#10202d 82%);border:2px solid #70b9c6;box-shadow:0 0 38px #76dfe12d,0 18px 38px #0005,inset 0 0 36px #76abf318}
+.profile-photo{display:block;position:absolute;left:50%;top:-4%;width:136%;height:136%;max-width:none;transform:translateX(-50%);object-fit:contain;object-position:center top}
 @media(max-width:1040px){.portrait-orbit{height:253px}.portrait-orbit .orbit-inner{width:236px;height:236px}.portrait-frame{width:clamp(174px,22vw,214px)}}
 @media(max-width:750px){.portrait-orbit{height:255px;margin:11px 0 16px}.portrait-frame{width:211px}.portrait-orbit .orbit-inner{width:240px;height:240px}}
 @media(max-width:400px){.portrait-orbit{height:230px}.portrait-frame{width:190px}.portrait-orbit .orbit-inner{width:220px;height:220px}}
+
+/* The same portrait, cropped close for the navigation brand. */
+.brand-mark.brand-avatar{position:relative;overflow:hidden;border-radius:50%;border:1px solid #7bbfc9;background:radial-gradient(ellipse at 50% 25%,#355e70,#142838 78%);flex-shrink:0}
+.brand-avatar img{position:absolute;left:50%;top:50%;width:225%;height:225%;max-width:none;transform:translate(-50%,-29%);object-fit:contain}
